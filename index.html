@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Headshot Sensitivity Generator (Free Fire, PUBG & More)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #111827 0%, #7f1d1d 50%, #dc2626 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(17, 24, 39, 0.94);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin-top: 15px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 6px;
+            color: #f87171;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #d1d5db;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .ad-space {
+            width: 100%;
+            min-height: 60px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #f3f4f6;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background-color: #1f2937;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ef4444, #b91c1c);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        .result-box {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-left: 5px solid #ef4444;
+        }
+        .sens-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+        }
+        .sens-row:last-child {
+            border-bottom: none;
+        }
+        .sens-val {
+            font-weight: bold;
+            color: #fca5a5;
+            font-size: 17px;
+        }
+        .pro-tip {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #fde047;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Pro Headshot Sensitivity</h1>
+        <p class="subtitle">Get the best One-Tap & No-Recoil settings for your device</p>
+
+        <!-- حطي كود إعلان Adsterra هنا الفوق -->
+        <div class="ad-space">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="game">Select Your Game:</label>
+            <select id="game">
+                <option value="ff" selected>Free Fire / Free Fire MAX (One-Tap)</option>
+                <option value="pubg">PUBG Mobile (No Recoil)</option>
+                <option value="cod">Call of Duty Mobile</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="device">Select Your Device:</label>
+            <select id="device">
+                <option value="iphone">iPhone / iPad (iOS)</option>
+                <option value="samsung" selected>Samsung Galaxy</option>
+                <option value="xiaomi">Xiaomi / Redmi / Poco</option>
+                <option value="other">Other Android (2GB - 6GB RAM)</option>
+                <option value="high">Gaming Phone (8GB - 16GB RAM)</option>
+            </select>
+        </div>
+
+        <button onclick="generateSens()">Generate Pro Settings 🎯</button>
+
+        <div class="result-box" id="resultBox">
+            <div class="sens-row">
+                <span id="l1">General Sensitivity:</span>
+                <span class="sens-val" id="v1">192</span>
+            </div>
+            <div class="sens-row">
+                <span id="l2">Red Dot Sight:</span>
+                <span class="sens-val" id="v2">185</span>
+            </div>
+            <div class="sens-row">
+                <span id="l3">2x Scope:</span>
+                <span class="sens-val" id="v3">178</span>
+            </div>
+            <div class="sens-row">
+                <span id="l4">4x Scope:</span>
+                <span class="sens-val" id="v4">170</span>
+            </div>
+            <div class="sens-row">
+                <span id="l5">Fire Button / Gyroscope:</span>
+                <span class="sens-val" id="v5">48%</span>
+            </div>
+            <div class="pro-tip" id="proTip">Tip: Drag your fire button smoothly in a J-shape for instant headshots!</div>
+        </div>
+
+        <!-- حطي كود إعلان Adsterra هنا لتحت -->
+        <div class="ad-space">
+            
+        </div>
+    </div>
+
+    <script>
+        function generateSens() {
+            const game = document.getElementById('game').value;
+            const device = document.getElementById('device').value;
+
+            let v1, v2, v3, v4, v5, tip;
+
+            if (game === 'ff') {
+                document.getElementById('l1').innerText = "General (0-200):";
+                document.getElementById('l2').innerText = "Red Dot:";
+                document.getElementById('l3').innerText = "2x Scope:";
+                document.getElementById('l4').innerText = "4x Scope:";
+                document.getElementById('l5').innerText = "Fire Button Size:";
+
+                if (device === 'iphone') {
+                    v1 = 188; v2 = 179; v3 = 174; v4 = 168; v5 = "45%";
+                } else if (device === 'samsung') {
+                    v1 = 195; v2 = 186; v3 = 180; v4 = 172; v5 = "48%";
+                } else if (device === 'xiaomi') {
+                    v1 = 198; v2 = 190; v3 = 182; v4 = 175; v5 = "50%";
+                } else if (device === 'other') {
+                    v1 = 200; v2 = 194; v3 = 188; v4 = 180; v5 = "52%";
+                } else {
+                    v1 = 185; v2 = 176; v3 = 170; v4 = 165; v5 = "44%";
+                }
+                tip = "Pro Tip: Set DPI to default and drag fire button straight up!";
+            } else {
+                document.getElementById('l1').innerText = "Camera Sensitivity (3rd Person):";
+                document.getElementById('l2').innerText = "Red Dot / Holo ADS:";
+                document.getElementById('l3').innerText = "3x Scope ADS:";
+                document.getElementById('l4').innerText = "6x Scope ADS:";
+                document.getElementById('l5').innerText = "Gyroscope (No Scope):";
+
+                if (device === 'iphone') {
+                    v1 = "125%"; v2 = "60%"; v3 = "28%"; v4 = "14%"; v5 = "310%";
+                } else if (device === 'samsung' || device === 'xiaomi') {
+                    v1 = "135%"; v2 = "65%"; v3 = "32%"; v4 = "16%"; v5 = "340%";
+                } else {
+                    v1 = "145%"; v2 = "70%"; v3 = "35%"; v4 = "18%"; v5 = "360%";
+                }
+                tip = "Pro Tip: Enable Gyroscope (Always On) for zero recoil spray!";
+            }
+
+            document.getElementById('v1').innerText = v1;
+            document.getElementById('v2').innerText = v2;
+            document.getElementById('v3').innerText = v3;
+            document.getElementById('v4').innerText = v4;
+            document.getElementById('v5').innerText = v5;
+            document.getElementById('proTip').innerText = tip;
+            document.getElementById('resultBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
